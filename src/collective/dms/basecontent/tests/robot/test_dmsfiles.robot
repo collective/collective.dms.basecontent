@@ -47,7 +47,6 @@ Add an appendix to the document
 
 The main file add form proposes the next version number
     [Documentation]  Plone 4 bug: the @default_value adapter of the title is not grokked, the field stays empty
-    [Tags]  plone4-bug
     ${path} =  A file to upload  contract.txt  Contract content
     Log in as site admin
     Add a document  Contract

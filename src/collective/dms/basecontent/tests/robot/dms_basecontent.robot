@@ -1,8 +1,8 @@
 *** Settings ***
-Documentation  collective.dms.basecontent keywords, built on the ui_plone${PLONE_MAJOR}.robot keywords.
+Documentation  collective.dms.basecontent keywords, built on the ui_plone6.robot keywords.
 ...            Fixture (testing.py, DMS_TESTS_PROFILE): user siteadmin in the Administrators group;
 ...            the categories vocabulary creates the default category when a file form is opened.
-Resource  ui_plone${PLONE_MAJOR}.robot
+Resource  ui_plone6.robot
 Library  OperatingSystem
 
 
