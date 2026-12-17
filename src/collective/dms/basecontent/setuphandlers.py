@@ -67,5 +67,7 @@ def uninstall(context):
         if value:
             api.portal.set_registry_record(
                 name,
-                type(value)(v for v in value if v not in ("dmsmainfile", "dmsappendixfile")),
+                type(value)(
+                    v for v in value if v not in ("dmsmainfile", "dmsappendixfile")
+                ),
             )

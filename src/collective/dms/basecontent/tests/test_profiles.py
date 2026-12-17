@@ -299,9 +299,7 @@ class TestUninstallProfile(unittest.TestCase):
         for name in ("treating_groups", "recipient_groups"):
             self.assertIn(name, self.portal.portal_catalog.indexes())
         self.assertIn("dmsdocument", self.portal.portal_types)
-        self.assertEqual(
-            self.portal.portal_workflow._chains_by_type["dmsmainfile"], ()
-        )
+        self.assertEqual(self.portal.portal_workflow._chains_by_type["dmsmainfile"], ())
         self.assertIn(
             "Contributor",
             [
