@@ -10,6 +10,7 @@ from collective.dms.basecontent.tests.base import PLAN
 from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
+from plone.base.utils import get_installer
 from plone.dexterity.utils import createContentInContainer
 
 import unittest
@@ -265,3 +266,49 @@ class TestDefaultProfile(unittest.TestCase):
             # explicitly bound to no workflow
             self.assertEqual(workflow_tool._chains_by_type[portal_type], ())
         self.assertNotIn("dmsdocument", workflow_tool._chains_by_type)
+
+
+class TestUninstallProfile(unittest.TestCase):
+
+    layer = DMS_TESTS_PROFILE_FUNCTIONAL
+
+    def setUp(self):
+        self.portal = self.layer["portal"]
+        setRoles(self.portal, TEST_USER_ID, ["Manager"])
+        self.installer = get_installer(self.portal, self.layer["request"])
+
+    def test_uninstall(self):
+        self.assertTrue(self.installer.uninstall_product("collective.dms.basecontent"))
+        self.assertFalse(
+            self.installer.is_product_installed("collective.dms.basecontent")
+        )
+        # actions.xml
+        self.assertNotIn("external_edit", self.portal.portal_actions.object_buttons)
+        # registry.xml
+        registry = self.portal.portal_registry
+        for name in ("dmsdocument", "dmsmainfile", "dmsappendixfile"):
+            self.assertNotIn("plone.icon.contenttype/%s" % name, registry.records)
+        # registry lists and setup_externaleditor: the post handler
+        for name in (
+            "plone.types_not_searched",
+            "plone.types_use_view_action_in_listings",
+            "externaleditor.externaleditor_enabled_types",
+        ):
+            self.assertNotIn("dmsmainfile", api.portal.get_registry_record(name))
+        # kept: the shared catalog indexes, the types with their workflow bindings and add permission
+        for name in ("treating_groups", "recipient_groups"):
+            self.assertIn(name, self.portal.portal_catalog.indexes())
+        self.assertIn("dmsdocument", self.portal.portal_types)
+        self.assertEqual(
+            self.portal.portal_workflow._chains_by_type["dmsmainfile"], ()
+        )
+        self.assertIn(
+            "Contributor",
+            [
+                r["name"]
+                for r in self.portal.rolesOfPermission(
+                    "collective.dms.basecontent: Add DmsFile"
+                )
+                if r["selected"]
+            ],
+        )

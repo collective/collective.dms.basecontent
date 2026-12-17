@@ -1,3 +1,7 @@
+from plone import api
+from plone.base.interfaces import INonInstallable
+from zope.interface import implementer
+
 try:
     from collective.documentviewer.settings import GlobalSettings
 except ImportError:  # collective.documentviewer is not available on Plone 6.2
@@ -15,8 +19,6 @@ def setup_documentviewer(portal):
 
 
 def setup_externaleditor(portal):
-    from plone import api
-
     enabled_types = api.portal.get_registry_record(
         "externaleditor.externaleditor_enabled_types",
         default=["File", "Image"],
@@ -46,3 +48,24 @@ def importFinalSteps(context):
     site = context.getSite()
     setup_documentviewer(site)
     setup_externaleditor(site)
+
+
+@implementer(INonInstallable)
+class HiddenProfiles:
+    def getNonInstallableProfiles(self):
+        return ["collective.dms.basecontent:uninstall"]
+
+
+def uninstall(context):
+    """Remove the dms file types from the lists the install extended."""
+    for name in (
+        "plone.types_not_searched",
+        "plone.types_use_view_action_in_listings",
+        "externaleditor.externaleditor_enabled_types",
+    ):
+        value = api.portal.get_registry_record(name, default=None)
+        if value:
+            api.portal.set_registry_record(
+                name,
+                type(value)(v for v in value if v not in ("dmsmainfile", "dmsappendixfile")),
+            )

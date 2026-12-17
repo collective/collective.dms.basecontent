@@ -1,6 +1,9 @@
 from collective.dms.basecontent.setuphandlers import setup_externaleditor
+from collective.dms.basecontent.setuphandlers import uninstall
 from collective.dms.basecontent.testing import DMS_TESTS_PROFILE_FUNCTIONAL
 from plone import api
+from plone.base.interfaces import INonInstallable
+from zope.component import getUtility
 
 import unittest
 
@@ -51,4 +54,40 @@ class TestSetuphandlers(unittest.TestCase):
         self.assertEqual(
             api.portal.get_registry_record(RECORD),
             ["File", "dmsappendixfile", "dmsmainfile"],
+        )
+
+    def test_uninstall(self):
+        uninstall(self.portal.portal_setup)
+        for name in (
+            "plone.types_not_searched",
+            "plone.types_use_view_action_in_listings",
+            RECORD,
+        ):
+            value = api.portal.get_registry_record(name)
+            self.assertNotIn("dmsmainfile", value, name)
+            self.assertNotIn("dmsappendixfile", value, name)
+        # the other types are kept, in the record type
+        self.assertEqual(api.portal.get_registry_record(RECORD), ["File", "Image"])
+        self.assertIn(
+            "Plone Site", api.portal.get_registry_record("plone.types_not_searched")
+        )
+        self.assertIsInstance(
+            api.portal.get_registry_record("plone.types_not_searched"), tuple
+        )
+        # nothing left to remove
+        uninstall(self.portal.portal_setup)
+        self.assertEqual(api.portal.get_registry_record(RECORD), ["File", "Image"])
+
+
+class TestHiddenProfiles(unittest.TestCase):
+
+    layer = DMS_TESTS_PROFILE_FUNCTIONAL
+
+    def test_getNonInstallableProfiles(self):
+        utility = getUtility(
+            INonInstallable, name="collective.dms.basecontent-hiddenprofiles"
+        )
+        self.assertEqual(
+            utility.getNonInstallableProfiles(),
+            ["collective.dms.basecontent:uninstall"],
         )

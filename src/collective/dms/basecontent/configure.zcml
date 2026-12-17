@@ -34,6 +34,21 @@
       directory="profiles/default"
       />
 
+  <!-- the content types stay, with their workflow bindings and add permission roles, as their content -->
+  <genericsetup:registerProfile
+      name="uninstall"
+      title="collective.dms.basecontent (uninstall)"
+      description="Uninstalls the collective.dms.basecontent package"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/uninstall"
+      post_handler=".setuphandlers.uninstall"
+      />
+
+  <utility
+      factory=".setuphandlers.HiddenProfiles"
+      name="collective.dms.basecontent-hiddenprofiles"
+      />
+
   <!-- import steps -->
   <genericsetup:importStep
       name="collective.dms.basecontent-final"

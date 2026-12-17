@@ -30,6 +30,8 @@ Changelog
   [chris-adam]
 - Replaced the image icons with @@iconresolver icons: content types (`plone.icon.contenttype/<type>` records), external edit and view element actions; removed the unused images.
   [chris-adam]
+- Added an uninstall profile: external edit action, content type icon records, the dms file types added to the registry lists and to the external editor types.
+  [chris-adam]
 
 
 2.0.3 (2026-03-26)
