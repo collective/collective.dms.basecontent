@@ -28,6 +28,8 @@ Changelog
   [chris-adam]
 - Rebased the document view template on the Plone 6.2 container view: the clearing divs no longer wrap the appendix viewlet.
   [chris-adam]
+- Replaced the image icons with @@iconresolver icons: content types (`plone.icon.contenttype/<type>` records), external edit and view element actions; removed the unused images.
+  [chris-adam]
 
 
 2.0.3 (2026-03-26)

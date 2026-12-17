@@ -10,7 +10,7 @@
   <property name="description"
             i18n:translate=""
   >Dms main file of a Dms document</property>
-  <property name="icon_expr">string:${portal_url}/++resource++dmsmainfile_icon.png</property>
+  <property name="icon_expr">string:contenttype/dmsmainfile</property>
   <property name="factory">dmsmainfile</property>
   <property name="add_view_expr">string:${folder_url}/++add++dmsmainfile</property>
   <property name="link_target" />
@@ -61,7 +61,7 @@
           category="object_buttons"
           condition_expr=""
           description=""
-          icon_expr="string:${portal_url}/++resource++imio.annex/view_element.png"
+          icon_expr="string:eye"
           link_target="_blank"
           title="View element"
           url_expr="string:${object/absolute_url}/view"

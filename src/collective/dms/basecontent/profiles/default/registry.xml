@@ -24,5 +24,23 @@
       <element>dmsappendixfile</element>
     </value>
   </record>
+  <record name="plone.icon.contenttype/dmsdocument">
+    <field type="plone.registry.field.TextLine">
+      <title>Dms document</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/file-earmark.svg</value>
+  </record>
+  <record name="plone.icon.contenttype/dmsmainfile">
+    <field type="plone.registry.field.TextLine">
+      <title>Dms main file</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/file-earmark-text.svg</value>
+  </record>
+  <record name="plone.icon.contenttype/dmsappendixfile">
+    <field type="plone.registry.field.TextLine">
+      <title>Dms appendix file</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/paperclip.svg</value>
+  </record>
 
 </registry>

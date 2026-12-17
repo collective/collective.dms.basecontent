@@ -45,7 +45,7 @@ class TestDmsFileActionsPanelView(unittest.TestCase):
             self.assertIn("%s/edit" % obj.absolute_url(), rendered)
             self.assertIn("%s/delete_confirmation" % obj.absolute_url(), rendered)
             self.assertNotIn("%s/view" % obj.absolute_url(), rendered)
-        # the action icons resolve (Plone 6: download icon name, external editor image of imio.actionspanel)
+        # the action icons resolve (Plone 6 icon names)
         api.user.get_current().setMemberProperties({"ext_editor": True})
         api.portal.set_registry_record("externaleditor.ext_editor", True)
         mainfile.file = NamedBlobFile(LETTER, filename="letter.odt")
@@ -64,7 +64,7 @@ class TestDmsFileActionsPanelView(unittest.TestCase):
                 ("delete", portal_url + "/++plone++bootstrap-icons/trash.svg"),
                 (
                     "external_edit",
-                    portal_url + "/++resource++imio.actionspanel/extedit_icon.png",
+                    portal_url + "/++plone++bootstrap-icons/pencil-square.svg",
                 ),
                 ("download", portal_url + "/++plone++bootstrap-icons/download.svg"),
             ],

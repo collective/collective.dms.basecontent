@@ -45,24 +45,10 @@
         permission="zope2.View"
         /-->
 
-  <browser:resource
-      name="dmsappendixfile_icon.png"
-      image="static/img/dmsappendixfile_icon.png"
-      />
-
+  <!-- not the dmsmainfile icon any more (plone.icon.contenttype/dmsmainfile): kept for imio.dms.mail dmsommainfile -->
   <browser:resource
       name="dmsmainfile_icon.png"
       image="static/img/dmsmainfile_icon.png"
-      />
-
-  <browser:resource
-      name="dmsdocument_icon.png"
-      image="static/img/dmsdocument_icon.png"
-      />
-
-  <browser:resource
-      name="fade_edit.png"
-      image="static/img/fade_edit.png"
       />
 
   <browser:page

@@ -10,7 +10,7 @@
   <property name="description"
             i18n:translate=""
   >Dms base document</property>
-  <property name="icon_expr">string:${portal_url}/++resource++dmsdocument_icon.png</property>
+  <property name="icon_expr">string:contenttype/dmsdocument</property>
   <property name="factory">dmsdocument</property>
   <property name="add_view_expr">string:${folder_url}/++add++dmsdocument</property>
   <property name="link_target" />

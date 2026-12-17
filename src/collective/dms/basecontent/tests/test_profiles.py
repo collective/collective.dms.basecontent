@@ -31,6 +31,9 @@ class TestDefaultProfile(unittest.TestCase):
         self.types = self.portal.portal_types
         self.doc = createContentInContainer(self.portal, "dmsdocument", title="Doc 1")
 
+    def icon_url(self, name):
+        return self.portal.restrictedTraverse("@@iconresolver").url(name)
+
     def object_buttons(self, obj):
         return [
             a["id"]
@@ -58,6 +61,7 @@ class TestDefaultProfile(unittest.TestCase):
             view_element.getActionExpression(), "string:${object/absolute_url}/view"
         )
         self.assertEqual(view_element.permissions, ("Manage portal",))
+        self.assertEqual(view_element.icon_expr.text, "string:eye")
         self.assertEqual(fti.getMethodAliases()["(Default)"], "@@display-file")
         buttons = self.object_buttons(obj)
         self.assertIn("download", buttons)
@@ -71,11 +75,8 @@ class TestDefaultProfile(unittest.TestCase):
         action = self.portal.portal_actions.object_buttons.external_edit
         self.assertEqual(action.title, "Edit with external application")
         self.assertEqual(action.url_expr, "string:${object_url}/@@external_edit")
-        # Plone 6: the image is no longer at the portal root (resolved in test_actionspanel)
-        self.assertEqual(
-            action.icon_expr,
-            "string:${portal_url}/++resource++imio.actionspanel/extedit_icon.png",
-        )
+        # Plone 6: an icon name, resolved by the iconresolver (rendered in test_actionspanel)
+        self.assertEqual(action.icon_expr, "string:plone-edit")
         # Plone 6: object/externalEditorEnabled traverses to the view (truthy) instead of calling the skin script
         self.assertEqual(
             action.available_expr, "object/@@externalEditorEnabled/available"
@@ -172,11 +173,11 @@ class TestDefaultProfile(unittest.TestCase):
                 "plone.app.dexterity.behaviors.metadata.IDublinCore",
             ),
         )
-        self.assertEqual(
-            fti.icon_expr, "string:${portal_url}/++resource++dmsdocument_icon.png"
-        )
+        self.assertEqual(fti.icon_expr, "string:contenttype/dmsdocument")
         self.assertTrue(
-            self.portal.restrictedTraverse("++resource++dmsdocument_icon.png")
+            self.icon_url("contenttype/dmsdocument").endswith(
+                "/++plone++bootstrap-icons/file-earmark.svg"
+            )
         )
         self.assertEqual(fti.add_permission, "cmf.AddPortalContent")
         self.assertTrue(fti.global_allow)
@@ -208,9 +209,13 @@ class TestDefaultProfile(unittest.TestCase):
         self.assertEqual(fti.klass, "collective.dms.basecontent.dmsfile.DmsFile")
         self.assertEqual(fti.schema_policy, "schema_policy_dmsfile")
         self.assertEqual(fti.behaviors, FILE_BEHAVIORS)
-        self.assertEqual(
-            fti.icon_expr, "string:${portal_url}/++resource++dmsmainfile_icon.png"
+        self.assertEqual(fti.icon_expr, "string:contenttype/dmsmainfile")
+        self.assertTrue(
+            self.icon_url("contenttype/dmsmainfile").endswith(
+                "/++plone++bootstrap-icons/file-earmark-text.svg"
+            )
         )
+        # the former image stays: the icon of imio.dms.mail dmsommainfile
         self.assertTrue(
             self.portal.restrictedTraverse("++resource++dmsmainfile_icon.png")
         )
@@ -238,11 +243,11 @@ class TestDefaultProfile(unittest.TestCase):
             + ("plone.app.dexterity.behaviors.metadata.IBasic",)
             + FILE_BEHAVIORS[1:],
         )
-        self.assertEqual(
-            fti.icon_expr, "string:${portal_url}/++resource++dmsappendixfile_icon.png"
-        )
+        self.assertEqual(fti.icon_expr, "string:contenttype/dmsappendixfile")
         self.assertTrue(
-            self.portal.restrictedTraverse("++resource++dmsappendixfile_icon.png")
+            self.icon_url("contenttype/dmsappendixfile").endswith(
+                "/++plone++bootstrap-icons/paperclip.svg"
+            )
         )
         self.assertEqual(fti.add_permission, "cmf.AddPortalContent")
         self.assertFalse(fti.global_allow)
