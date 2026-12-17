@@ -26,6 +26,8 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- Rebased the document view template on the Plone 6.2 container view: the clearing divs no longer wrap the appendix viewlet.
+  [chris-adam]
 
 
 2.0.3 (2026-03-26)

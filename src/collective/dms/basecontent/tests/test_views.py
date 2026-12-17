@@ -8,12 +8,15 @@ from collective.dms.basecontent.tests.base import PLAN
 from collective.externaleditor.browser.views import (
     ExternalEditorEnabledView as BaseExternalEditorEnabledView,
 )
+from collective.externaleditor.interfaces import IExternalEditorLayer
 from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.app.z3cform.widgets.select import Select2Widget
 from plone.dexterity.utils import createContentInContainer
 from plone.namedfile.file import NamedBlobFile
+from zope.component import getMultiAdapter
+from zope.interface import alsoProvides
 
 import re
 import unittest
@@ -72,6 +75,9 @@ class TestDmsDocumentView(ViewsTestCase):
         self.assertLess(
             rendered.index('id="fields"'), rendered.index("Ground floor plan")
         )
+        # closed clearing divs: a self-closing <div /> would wrap the appendix viewlet
+        self.assertIn('<div style="clear:left"></div>', rendered)
+        self.assertIn('<div style="clear:both"></div>', rendered)
 
     def test_legend_extra(self):
         view = self.doc.restrictedTraverse("@@view")
@@ -118,6 +124,12 @@ class TestExternalEditorEnabledView(ViewsTestCase):
 
     def test_available(self):
         mainfile = add_file(self.doc, "dmsmainfile", "letter.odt", LETTER, title="1")
+        # overrides the collective.externaleditor view of the same name on its layer
+        alsoProvides(self.request, IExternalEditorLayer)
+        self.assertIsInstance(
+            getMultiAdapter((mainfile, self.request), name="externalEditorEnabled"),
+            ExternalEditorEnabledView,
+        )
         # enabled for the user and the site
         api.user.get_current().setMemberProperties({"ext_editor": True})
         api.portal.set_registry_record("externaleditor.ext_editor", True)

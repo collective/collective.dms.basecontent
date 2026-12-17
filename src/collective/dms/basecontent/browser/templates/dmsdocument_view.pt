@@ -3,14 +3,12 @@
       xmlns:metal="http://xml.zope.org/namespaces/metal"
       xmlns:i18n="http://xml.zope.org/namespaces/i18n"
       lang="en"
-      metal:use-macro="context/main_template/macros/master"
+      metal:use-macro="context/@@main_template/macros/master"
       i18n:domain="collective.dms.mailcontent">
 
 <body>
   <metal:desc fill-slot="content-description">
-    <metal:inside fill-slot="inside">
-        <span tal:content="structure context/@@description" class="dms-description">Description</span>
-    </metal:inside>
+    <span tal:content="structure context/@@description" class="dms-description">Description</span>
   </metal:desc>
 
 <metal:main fill-slot="content-core">
@@ -31,16 +29,16 @@
             <span tal:content="group/label" style="padding-right: 5px"></span>
             <tal:extra tal:replace="structure python:view.legend_extra(group)" />
         </legend>
-        <tal:block tal:repeat="widget group/widgets/values|nothing">
+        <tal:block tal:repeat="widget group/widgets/values">
             <tal:widget tal:replace="structure widget/@@ploneform-render-widget"/>
         </tal:block>
     </fieldset>
 
     </div>
 
-    <div style="clear:left" />
+    <div style="clear:left"></div>
     <tal:belowcontent replace="structure provider:dms.belowcontent" />
-    <div style="clear:both" />
+    <div style="clear:both"></div>
 
   </metal:content-core>
 </metal:main>
