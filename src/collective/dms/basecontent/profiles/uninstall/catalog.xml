@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object name="portal_catalog">
+  <!-- treating_groups and recipient_groups are kept: collective.classification.folder declares them too -->
+</object>

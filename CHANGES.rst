@@ -1,10 +1,39 @@
 Changelog
 =========
 
-2.0.4 (unreleased)
+3.0.0 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Migrated to Plone 6.2, Python 3 only (Plone 4 support dropped), based on the work started by @sgeulette on `Plone61`.
+  [sgeulette, boulch, chris-adam]
+- Replaced RelatedDocs field widget by ContentBrowserWidgetFieldWidget.
+  [chris-adam]
+- Display the back references of related documents again (RelatedDocsWidget).
+  [chris-adam]
+- Fixed Plone 6.2 leftovers: SearchableText indexer on Python 3, action icons, batch integer division, select2 upgrade.
+  [chris-adam]
+- Fixed Plone 6.2 regressions found by the tests: default category created on a GET form, external edit action always shown, registry lists purged, versions table column order, edit form tabs hiding the fields.
+  [chris-adam]
+- Fixed the related documents links hidden in display mode by the related items pattern (Plone 6.2).
+  [chris-adam]
+- Added plone.meta configuration (tox, pre-commit, GitHub Actions).
+  [chris-adam]
+- Switched to PEP 420 native namespace packages.
+  [chris-adam]
+- Removed the select2 pattern class from the recipient groups display (mockup "query function not defined" error).
+  [chris-adam]
+- Dropped support for Plone versions below 6.2.
+  [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
+- Rebased the document view template on the Plone 6.2 container view: the clearing divs no longer wrap the appendix viewlet.
+  [chris-adam]
+- Replaced the image icons with @@iconresolver icons: content types (`plone.icon.contenttype/<type>` records), external edit and view element actions; removed the unused images.
+  [chris-adam]
+- Added an uninstall profile: external edit action, content type icon records, the dms file types added to the registry lists and to the external editor types.
+  [chris-adam]
+- Removed what only served Plone versions below 6.2: the Zope 2 `initialize()`, the upgrade steps (profile version 1000).
+  [chris-adam]
 
 
 2.0.3 (2026-03-26)
@@ -88,7 +117,7 @@ Changelog
 1.7 (2022-06-21)
 ----------------
 
-- Updated columns to work with z3c.table 2.2. Escaped rendering special caracters to avoid xss.
+- Updated columns to work with z3c.table 2.2. Escaped rendering special characters to avoid xss.
   [sgeulette]
 
 1.6 (2021-04-20)

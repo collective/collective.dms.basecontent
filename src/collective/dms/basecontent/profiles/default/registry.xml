@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<registry>
+  <record field="exposeDCMetaTags"
+          interface="plone.base.interfaces.controlpanel.ISiteSchema"
+          name="plone.exposeDCMetaTags"
+  >
+    <value>False</value>
+  </record>
+  <record field="types_not_searched"
+          interface="plone.base.interfaces.controlpanel.ISearchSchema"
+          name="plone.types_not_searched"
+  >
+    <value purge="false">
+      <element>dmsmainfile</element>
+      <element>dmsappendixfile</element>
+    </value>
+  </record>
+  <record field="types_use_view_action_in_listings"
+          interface="plone.base.interfaces.controlpanel.ITypesSchema"
+          name="plone.types_use_view_action_in_listings"
+  >
+    <value purge="false">
+      <element>dmsmainfile</element>
+      <element>dmsappendixfile</element>
+    </value>
+  </record>
+  <record name="plone.icon.contenttype/dmsdocument">
+    <field type="plone.registry.field.TextLine">
+      <title>Dms document</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/file-earmark.svg</value>
+  </record>
+  <record name="plone.icon.contenttype/dmsmainfile">
+    <field type="plone.registry.field.TextLine">
+      <title>Dms main file</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/file-earmark-text.svg</value>
+  </record>
+  <record name="plone.icon.contenttype/dmsappendixfile">
+    <field type="plone.registry.field.TextLine">
+      <title>Dms appendix file</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/paperclip.svg</value>
+  </record>
+
+</registry>

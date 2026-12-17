@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object name="portal_actions">
+  <object name="object_buttons">
+    <object name="external_edit"
+            remove="True"
+    />
+  </object>
+</object>
