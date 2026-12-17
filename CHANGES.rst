@@ -32,6 +32,8 @@ Changelog
   [chris-adam]
 - Added an uninstall profile: external edit action, content type icon records, the dms file types added to the registry lists and to the external editor types.
   [chris-adam]
+- Removed what only served Plone versions below 6.2: the Zope 2 `initialize()`, the upgrade steps (profile version 1000).
+  [chris-adam]
 
 
 2.0.3 (2026-03-26)

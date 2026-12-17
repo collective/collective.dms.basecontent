@@ -97,7 +97,7 @@ class TestDefaultProfile(unittest.TestCase):
         setup_tool = self.portal.portal_setup
         self.assertEqual(
             setup_tool.getLastVersionForProfile("collective.dms.basecontent:default"),
-            ("4",),
+            ("1000",),
         )
         # the dependencies (collective.documentviewer: see test_documentviewer; collective.z3cform.select2 replaced)
         for profile in (
